@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  --color-bg: var(--bg);
+  --color-bg-deep: var(--bg-deep);
+  --color-bg-section: var(--bg-section);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-rule: var(--rule);
+  --color-on-accent: var(--on-accent);
+}
+
+:root {
+  /* Editorial press · cream paper + oxblood ink */
+  --bg: #F6F1E6;          /* cream paper */
+  --bg-deep: #EFE7D2;     /* darker cream */
+  --bg-section: #ECE5D3;  /* section panel */
+  --accent: #6E2A1F;      /* oxblood */
+  --accent-hover: #4F1E16;
+  --ink: #1A1612;         /* deep ink brown-black */
+  --ink-muted: #6B5E51;   /* faded ink */
+  --rule: #C7BBA1;        /* hairline rule */
+  --on-accent: #F6F1E6;
+}
+
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  /* subtle paper grain, generated with multiple radial gradients */
+  background-image:
+    radial-gradient(circle at 22% 18%, rgba(110, 42, 31, 0.025) 0%, transparent 32%),
+    radial-gradient(circle at 78% 82%, rgba(26, 22, 18, 0.018) 0%, transparent 40%);
+  background-attachment: fixed;
+}
+
+/* Editorial small caps + letterforms */
+.label {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--color-ink-muted);
+}
+.label-accent {
+  color: var(--color-accent);
+}
+.mono {
+  font-family: var(--font-mono);
+  font-feature-settings: "tnum";
+}
+.serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-feature-settings: "ss01";
+}
+.display {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+/* On-brand focus indicators — tasteful underline accent, never a clashing box */
+*:focus-visible {
+  outline: none;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 1.5px dashed var(--color-accent);
+  outline-offset: 4px;
+  border-radius: 1px;
+}
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[role="combobox"]:focus-visible,
+[role="option"]:focus-visible,
+[role="listbox"]:focus-visible {
+  outline: none;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* Hairline rule used as section separator */
+.hairline {
+  height: 1px;
+  background: var(--color-rule);
+}
+
+/* Drop cap used in the manifesto */
+.dropcap::first-letter {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  float: left;
+  font-size: 5rem;
+  line-height: 0.85;
+  padding-right: 0.5rem;
+  padding-top: 0.4rem;
+  color: var(--color-accent);
+}
+
+/* Marquee for the kinetic catalogue marker */
+@keyframes vellum-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: vellum-marquee 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee { animation: none !important; }
+}
